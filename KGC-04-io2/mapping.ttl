@@ -3,10 +3,12 @@
 @prefix map: <http://mapping.example.com/>.
 @prefix foaf: <http://xmlns.com/foaf/0.1/>.
 
-map:map_person_000 rml:logicalSource map:source_000;
+map:map_person_000 a rml:TriplesMap;
+  rml:logicalSource map:source_000;
   rml:subjectMap [
     rml:logicalTarget map:target_000;
     rml:template "http://example.org/{./@id}";
+    rml:graph foaf:Hello;
   ];
   rml:predicateObjectMap [
     rml:predicate foaf:name;
@@ -26,6 +28,7 @@ map:source_000 rml:iterator "/Supergirl/Character";
   rml:source [
     a rml:RelativePathSource;
     rml:path "Supergirl.xml";
+    rml:root rml:MappingDirectory
   ].
 
 map:target_000 rml:serialization <http://www.w3.org/ns/formats/N-Triples>;

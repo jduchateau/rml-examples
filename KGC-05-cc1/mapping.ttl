@@ -7,8 +7,9 @@
   rml:logicalSource [
     a rml:LogicalSource;
     rml:source [
-      a rml:RelativePathSource, rml:Source;
+      a rml:FilePath;
       rml:path "author.csv";
+      rml:root rml:MappingDirectory;
     ];
     rml:referenceFormulation rml:CSV;
   ];
@@ -38,6 +39,7 @@
     rml:source [
       a rml:RelativePathSource, rml:Source;
       rml:path "book.csv";
+      rml:root rml:MappingDirectory;
     ];
     rml:referenceFormulation rml:CSV;
   ];

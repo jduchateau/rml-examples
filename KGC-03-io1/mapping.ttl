@@ -10,6 +10,7 @@ map:movie a rml:TriplesMap;
     rml:referenceFormulation rml:CSV;
     rml:source [
       a rml:RelativePathSource;
+      rml:root rml:MappingDirectory;
       rml:path "movies.csv";
     ];
   ];
@@ -40,22 +41,23 @@ map:person a rml:TriplesMap;
     rml:referenceFormulation rml:JSONPath;
     rml:source [
       a rml:RelativePathSource;
+      rml:root rml:MappingDirectory;
       rml:path "persons.json";
     ];
   ];
   rml:subjectMap [
-    rml:template "http://example.com/person/{firstname}";
+    rml:template "http://example.com/person/{$.firstname}";
     rml:class foaf:Person;
   ];
   rml:predicateObjectMap [
     rml:predicate ex:name;
-    rml:objectMap [ rml:reference "firstname" ];
+    rml:objectMap [ rml:reference "$.firstname" ];
   ], [
     rml:predicate ex:likes;
     rml:objectMap [
       a rml:RefObjectMap;
       rml:joinCondition [
-        rml:child "movie";
+        rml:child "$.movie";
         rml:parent "slug";
       ];
       rml:parentTriplesMap map:movie;

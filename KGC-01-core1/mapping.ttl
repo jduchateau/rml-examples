@@ -4,17 +4,17 @@
 
 map:person a rml:TriplesMap;
   rml:logicalSource [
-    a rml:LogicalSource;
     rml:iterator "$.persons[*]";
     rml:referenceFormulation rml:JSONPath;
     rml:source [
-      a rml:Source, rml:RelativePathSource;
+      a rml:FilePath;
       rml:path "data.json";
+      rml:root rml:MappingDirectory;
     ];
   ];
   rml:subjectMap [
     a rml:SubjectMap;
-    rml:template "http://example.com/{firstname}";
+    rml:template "http://example.com/{$.firstname}";
     rml:class foaf:Person;
   ];
   rml:predicateObjectMap [
@@ -22,7 +22,7 @@ map:person a rml:TriplesMap;
     rml:predicate foaf:name;
     rml:objectMap [
       a rml:ObjectMap;
-      rml:reference "firstname";
+      rml:reference "$.firstname";
     ];
   ].
 

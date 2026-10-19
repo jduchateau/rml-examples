@@ -4,7 +4,8 @@
 
 :jsonSource a rml:LogicalSource;
   rml:source [
-    a rml:RelativePathSource, rml:Source;
+    a rml:FilePath;  
+    rml:root rml:MappingDirectory;
     rml:path "data.json";
   ];
   rml:referenceFormulation rml:JSONPath;
@@ -35,7 +36,8 @@
 
 :csvSource a rml:LogicalSource;
   rml:source [
-    a rml:RelativePathSource, rml:Source;
+    a rml:RelativePathSource;
+    rml:root rml:MappingDirectory;
     rml:path "data.csv";
   ];
   rml:referenceFormulation rml:CSV.
