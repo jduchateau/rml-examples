@@ -1,0 +1,18 @@
+{
+    "id": "KGC-03-io1",
+    "label": "(IO) Combination of a JSON and a CSV source",
+    "comment": "KGC-IO1",
+    "mapping": "mapping.ttl",
+    "data": [
+        {
+            "path": "persons.json",
+            "type": "json",
+            "value": ""
+        },
+        {
+            "path": "movies.csv",
+            "type": "csv",
+            "value": ""
+        }
+    ]
+}

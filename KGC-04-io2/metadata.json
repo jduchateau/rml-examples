@@ -1,0 +1,13 @@
+{
+    "id": "KGC-04-io2",
+    "label": "(IO) Target for specifying output",
+    "comment": "awaiting implementation in Burp, afterwards also rmlmapper-java-wrapper need to be updated",
+    "mapping": "mapping.ttl",
+    "data": [
+        {
+            "path": "Supergirl.xml",
+            "type": "xml",
+            "value": ""
+        }
+    ]
+}

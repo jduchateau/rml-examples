@@ -1,0 +1,18 @@
+{
+    "id": "KGC-10-lv2",
+    "label": "(LV) Joining data sources",
+    "comment": "KGC-LV2",
+    "mapping": "mapping.ttl",
+    "data": [
+        {
+            "path": "data.json",
+            "type": "json",
+            "value": ""
+        },
+        {
+            "path": "data.csv",
+            "type": "csv",
+            "value": ""
+        }
+    ]
+}
