@@ -1,0 +1,48 @@
+@prefix void: <http://rdfs.org/ns/void#>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix formats: <http://www.w3.org/ns/formats/>.
+@prefix rml: <http://w3id.org/rml/>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix map: <http://mapping.example.com/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+
+map:map_person_000 a rml:TriplesMap;
+  rml:logicalSource [
+    rml:iterator "/Supergirl/Character";
+    rml:referenceFormulation rml:XPath;
+    rml:source [
+      a rml:FilePath;
+      rml:path "Supergirl.xml";
+      rml:root rml:MappingDirectory;
+    ];
+  ];
+  rml:subjectMap [
+    rml:logicalTarget map:target_000;
+    rml:template "http://example.org/{./@id}";
+    rml:graph foaf:Hello;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:name;
+    rml:predicateMap [
+      rml:logicalTarget map:target_001;
+      rml:constant foaf:name;
+    ];
+    rml:objectMap [ rml:reference "./name" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:nickname;
+    rml:predicateMap [ rml:constant foaf:nickname ];
+    rml:objectMap [ rml:reference "./nickname" ];
+  ].
+
+map:target_000 rml:serialization formats:N-Triples;
+  rml:target [
+    a dcat:Dataset;
+    dcat:dataDump <file://./data/dump1.nt>;
+  ].
+
+map:target_001 rml:serialization formats:Turtle;
+  rml:target [
+    a void:Dataset;
+    void:dataDump <file://./data/dump2.ttl>;
+  ].

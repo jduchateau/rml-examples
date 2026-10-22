@@ -1,0 +1,25 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix map: <http://mapping.example.com/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+
+map:person a rml:TriplesMap;
+  rml:logicalSource [
+    rml:iterator "$.persons[*]";
+    rml:referenceFormulation rml:JSONPath;
+    rml:source [
+      a rml:FilePath;
+      rml:path "data.json";
+      rml:root rml:MappingDirectory;
+    ];
+  ];
+  rml:subjectMap [
+    rml:template "http://example.com/{$.firstname}";
+    rml:class foaf:Person;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:name;
+    rml:objectMap [
+      rml:reference "$.firstname";
+    ];
+  ].
+

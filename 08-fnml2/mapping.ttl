@@ -1,0 +1,38 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+
+<#PersonMapping> rml:logicalSource [
+  a rml:LogicalSource;
+  rml:referenceFormulation rml:JSONPath;
+  rml:iterator "$[*]";
+  rml:source [
+    a rml:RelativePathSource;
+    rml:root rml:MappingDirectory;
+    rml:path "data.json";
+  ];
+];
+  rml:subjectMap [ rml:template "http://example.com/person/{$.id}" ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:name;
+    rml:objectMap [
+      # We need full names in uppercase with spaces replaced by underscores.
+      rml:functionExecution [
+        rml:function grel:toUpperCase;
+        rml:input [
+          rml:parameter grel:valueParam;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:function grel:string_replace;
+              rml:input [
+                rml:parameter grel:valueParam;
+                rml:inputValueMap [ rml:reference "$.fullname" ];
+              ];
+              # Need to specify parameters
+              # to find spaces " " and replace them by "_"
+            ]
+          ];
+        ];
+      ]
+    ];
+  ].

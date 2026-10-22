@@ -1,0 +1,169 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rml: <http://w3id.org/rml/>.
+@prefix dbo: <http://dbpedia.org/ontology/>.
+@prefix schema: <http://schema.org/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix idlab-fn: <https://w3id.org/imec/idlab/function#>.
+@prefix burp: <http://BURP.noname/>.
+
+<#AuthorMapping> a rml:TriplesMap;
+  rml:logicalSource [
+    a rml:LogicalSource;
+    rml:source [
+      a rml:FilePath;
+      rml:root rml:MappingDirectory;
+      rml:path "authors.json";
+    ];
+    rml:referenceFormulation rml:JSONPath;
+    rml:iterator "$[*]";
+    burp:jsonSchema [
+      a rml:FilePath;
+      rml:root rml:MappingDirectory;
+      rml:path "authors.schema.json";
+    ];
+  ];
+  rml:subjectMap [
+    rml:template "http://example.com/author/{$.id}";
+    rml:class dbo:Writer;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:name;
+    rml:objectMap [ rml:reference "$.name" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dbo:sortName;
+    rml:objectMap [ rml:reference "$.sortname" ];
+  ].
+
+<#LibraryMapping> a rml:TriplesMap;
+  rml:logicalSource [
+    a rml:LogicalSource;
+    rml:source [
+      a rml:FilePath;
+      rml:root rml:MappingDirectory;
+      rml:path "libraries.json";
+    ];
+    rml:referenceFormulation rml:JSONPath;
+    rml:iterator "$[*]";
+  ];
+  rml:subjectMap [
+    rml:template "http://example.com/library/{$.city}";
+    rml:class schema:Library;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate schema:name;
+    rml:objectMap [ rml:reference "$.name" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate schema:addressLocality;
+    rml:objectMap [ rml:reference "$.city" ];
+  ].
+
+<#BookMapping> a rml:TriplesMap;
+  rml:logicalSource [
+    a rml:LogicalSource;
+    rml:source [
+      a rml:RelativePathSource;
+      rml:root rml:MappingDirectory;
+      rml:path "books.csv";
+    ];
+    rml:referenceFormulation rml:CSV;
+  ];
+  rml:subjectMap [
+    rml:template "http://example.com/book/{id}";
+    rml:class schema:Book;
+    rml:graphMap [ rml:template "http://example.com/library/{library_city}" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate schema:name;
+    rml:objectMap [ rml:reference "title" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dbo:author;
+    rml:objectMap [
+      a rml:RefObjectMap;
+      rml:parentTriplesMap <#AuthorMapping>;
+      rml:joinCondition [
+        rml:child "author_id";
+        rml:parent "$.id";
+      ];
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate schema:identifier;
+    rml:objectMap [ rml:functionExecution <#CatalogIdExecution> ];
+  ].
+
+<#CatalogIdExecution> a rml:FunctionExecution;
+  rml:function idlab-fn:concatSequence;
+  rml:input [
+    rml:parameter idlab-fn:_seq;
+    rml:inputValueMap [
+      rml:gather (
+        [
+          rml:functionExecution <#AuthorPrefixUpper>;
+          rml:return grel:stringOut;
+        ]
+        [
+          rml:functionExecution <#TitlePrefixUpper>;
+          rml:return grel:stringOut;
+        ]
+        [ rml:reference "year" ]
+      );
+      rml:gatherAs rdf:Seq;
+    ];
+  ], [
+    rml:parameter idlab-fn:_delimiter;
+    rml:inputValueMap [ rml:constant "" ];
+  ].
+
+<#AuthorPrefixUpper> a rml:FunctionExecution;
+  rml:function grel:toUpperCase;
+  rml:input [
+    rml:parameter grel:valueParam;
+    rml:inputValueMap [
+      rml:functionExecution <#AuthorPrefixSub>;
+      rml:return grel:stringOut;
+    ];
+  ].
+
+<#AuthorPrefixSub> a rml:FunctionExecution;
+  rml:function grel:string_substring;
+  rml:input [
+    rml:parameter grel:valueParam;
+    rml:inputValueMap [];
+  ];
+  rml:input [
+    rml:parameter grel:p_int_i_from;
+    rml:inputValue 0;
+  ];
+  rml:input [
+    rml:parameter grel:p_int_i_opt_to;
+    rml:inputValue 3;
+  ].
+
+<#TitlePrefixUpper> a rml:FunctionExecution;
+  rml:function grel:toUpperCase;
+  rml:input [
+    rml:parameter grel:valueParam;
+    rml:inputValueMap [
+      rml:functionExecution <#TitlePrefixSub>;
+      rml:return grel:stringOut;
+    ];
+  ].
+
+<#TitlePrefixSub> a rml:FunctionExecution;
+  rml:function grel:string_substring;
+  rml:input [
+    rml:parameter grel:valueParam;
+    rml:inputValueMap [ rml:reference "title" ];
+  ];
+  rml:input [
+    rml:parameter grel:p_int_i_from;
+    rml:inputValue 0;
+  ];
+  rml:input [
+    rml:parameter grel:p_int_i_opt_to;
+    rml:inputValue 3;
+  ].

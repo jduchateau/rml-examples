@@ -1,0 +1,18 @@
+[
+  { 
+    "id": "l1",
+    "name": "B3",
+    "city": "Liège"
+  },
+  {
+    "id": "l2",
+    "name": "Cité internationale de la bande dessinée",
+    "city": "Angoulême"
+  },
+  {
+    "id": "l3",
+    "name": "Oodi",
+    "city": "Helsinki",
+    "country": "Finland"
+  }
+]

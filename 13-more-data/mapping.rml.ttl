@@ -1,0 +1,43 @@
+@prefix ex: <http://example.org/>.
+@prefix rml: <http://w3id.org/rml/>.
+@prefix : <http://example.org/mapping/>.
+
+:LS rml:source [
+  a rml:FilePath;
+  rml:root rml:MappingDirectory;
+  rml:path "data.csv";
+];
+  rml:referenceFormulation rml:CSV;
+  rml:iterator "$[*]".
+
+:TM a rml:TriplesMap;
+  rml:logicalSource :LS;
+  rml:baseIRI ex:;
+  rml:subjectMap [ 
+    rml:template "person_{id}_{firstname}_{lastname}" 
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:id;
+    rml:objectMap [ rml:reference "id" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:firstname;
+    rml:objectMap [ rml:reference "firstname" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:lastname;
+    rml:objectMap [ rml:reference "lastname" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:email;
+    rml:objectMap [ rml:reference "email" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:professionalEmail;
+    rml:objectMap [ rml:reference "pro_email" ];
+    rml:graphMap [ rml:constant ex:g2 ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate ex:profession;
+    rml:objectMap [ rml:reference "profession" ];
+  ].
