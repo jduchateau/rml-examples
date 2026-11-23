@@ -1,0 +1,36 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:Writer a owl:Class .
+schema:Library a owl:Class .
+schema:Book a owl:Class .
+
+foaf:name a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+dbo:sortName a owl:DatatypeProperty ;
+    rdfs:domain dbo:Writer ;
+    rdfs:range xsd:string .
+
+schema:name a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+schema:addressLocality a owl:DatatypeProperty ;
+    rdfs:domain schema:Library ;
+    rdfs:range xsd:string .
+
+schema:identifier a owl:DatatypeProperty ;
+    rdfs:domain schema:Book ;
+    rdfs:range xsd:string .
+
+schema:datePublished a owl:DatatypeProperty ;
+    rdfs:domain schema:Book ;
+    rdfs:range xsd:gYear .
+
+dbo:author a owl:ObjectProperty ;
+    rdfs:domain schema:Book ;
+    rdfs:range dbo:Writer .

@@ -6,6 +6,10 @@
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix idlab-fn: <https://w3id.org/imec/idlab/function#>.
 @prefix burp: <http://BURP.noname/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<> owl:imports <./bibli-ontology.ttl>.
 
 <#AuthorMapping> a rml:TriplesMap;
   rml:logicalSource [
@@ -78,6 +82,13 @@
   rml:predicateObjectMap [
     rml:predicate schema:name;
     rml:objectMap [ rml:reference "title" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate schema:datePublished;
+    rml:objectMap [
+      rml:reference "year";
+      rml:datatype xsd:gYear;
+    ];
   ];
   rml:predicateObjectMap [
     rml:predicate dbo:author;

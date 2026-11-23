@@ -14,7 +14,6 @@
     rml:iterator "$[*]";
   ];
   rml:subjectMap [
-
     rml:template "http://example.com/author/{$.id}";
   ];
   rml:predicateObjectMap [

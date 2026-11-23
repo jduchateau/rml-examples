@@ -1,3 +1,4 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 @prefix ex: <http://example.org/>.
 @prefix rml: <http://w3id.org/rml/>.
 @prefix : <http://example.org/mapping/>.
@@ -18,7 +19,7 @@
   ];
   rml:predicateObjectMap [
     rml:predicate ex:id;
-    rml:objectMap [ rml:reference "id" ];
+    rml:objectMap [ rml:reference "id"; rml:datatype xsd:integer ];
   ];
   rml:predicateObjectMap [
     rml:predicate ex:firstname;
