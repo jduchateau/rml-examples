@@ -1,3 +1,4 @@
+@prefix bibli: <http://example.com/bibli#> .
 @prefix dbo: <http://dbpedia.org/ontology/> .
 @prefix schema: <http://schema.org/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -5,32 +6,46 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-dbo:Writer a owl:Class .
-schema:Library a owl:Class .
-schema:Book a owl:Class .
+bibli:Writer a owl:Class ;
+    owl:equivalentClass dbo:Writer .
 
-foaf:name a owl:DatatypeProperty ;
+bibli:Library a owl:Class ;
+    owl:equivalentClass schema:Library .
+
+bibli:Book a owl:Class ;
+    owl:equivalentClass schema:Book .
+
+bibli:name a owl:DatatypeProperty ;
+    owl:equivalentProperty foaf:name ;
+    schema:domainIncludes bibli:Writer, bibli:Library ;
     rdfs:range xsd:string .
 
-dbo:sortName a owl:DatatypeProperty ;
-    rdfs:domain dbo:Writer ;
+bibli:sortName a owl:DatatypeProperty ;
+    owl:equivalentProperty dbo:sortName ;
+    rdfs:domain bibli:Writer ;
     rdfs:range xsd:string .
 
-schema:name a owl:DatatypeProperty ;
+bibli:addressLocality a owl:DatatypeProperty ;
+    owl:equivalentProperty schema:addressLocality ;
+    rdfs:domain bibli:Library ;
     rdfs:range xsd:string .
 
-schema:addressLocality a owl:DatatypeProperty ;
-    rdfs:domain schema:Library ;
+bibli:title a owl:DatatypeProperty ;
+    owl:equivalentProperty schema:name ;
+    rdfs:domain bibli:Book ;
     rdfs:range xsd:string .
 
-schema:identifier a owl:DatatypeProperty ;
-    rdfs:domain schema:Book ;
+bibli:identifier a owl:DatatypeProperty ;
+    owl:equivalentProperty schema:identifier ;
+    rdfs:domain bibli:Book ;
     rdfs:range xsd:string .
 
-schema:datePublished a owl:DatatypeProperty ;
-    rdfs:domain schema:Book ;
+bibli:datePublished a owl:DatatypeProperty ;
+    owl:equivalentProperty schema:datePublished ;
+    rdfs:domain bibli:Book ;
     rdfs:range xsd:gYear .
 
-dbo:author a owl:ObjectProperty ;
-    rdfs:domain schema:Book ;
-    rdfs:range dbo:Writer .
+bibli:author a owl:ObjectProperty ;
+    owl:equivalentProperty dbo:author ;
+    rdfs:domain bibli:Book ;
+    rdfs:range bibli:Writer .
